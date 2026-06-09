@@ -75,16 +75,30 @@ export default function TourCard({ tour }: { tour: Tour }) {
   const sourceLabel = SOURCE_LABEL[tour.source] || tour.ten_cong_ty || tour.source;
   const lowSeats = hasSeats && Number(tour.seats_available) <= 5;
 
+  // Badge sắp khởi hành: trong vòng 14 ngày tới
+  const daysUntil = Math.ceil((new Date(tour.departure_date).getTime() - Date.now()) / 86400000);
+  const isSoon = daysUntil > 0 && daysUntil <= 14;
+
   return (
-    <div className="flex h-full flex-col rounded-xl border border-[#BBDEFB] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <div className={`flex h-full flex-col rounded-xl border p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${hasDiscount
+        ? 'border-[#FFD8CC] bg-[#FFFAF8] hover:border-[#FF6B35]'
+        : 'border-[#BBDEFB] bg-white hover:border-[#90CAF9]'
+      }`}>
 
       <div className="flex items-start justify-between gap-2">
         <SourceBadge source={tour.source} label={sourceLabel} />
-        {hasDiscount && (
-          <span className="rounded-full border border-[#FFD8CC] bg-[#FFE8E0] px-2.5 py-0.5 text-[0.65rem] font-semibold text-[#FF6B35]">
-            Giảm giá
-          </span>
-        )}
+        <div className="flex flex-wrap justify-end gap-1">
+          {isSoon && (
+            <span className="rounded-full border border-[#FFE082] bg-[#FFF8E1] px-2.5 py-0.5 text-[0.65rem] font-semibold text-[#F57F17]">
+              {daysUntil === 1 ? 'Ngày mai' : `Còn ${daysUntil} ngày`}
+            </span>
+          )}
+          {hasDiscount && (
+            <span className="rounded-full border border-[#FFD8CC] bg-[#FFE8E0] px-2.5 py-0.5 text-[0.65rem] font-semibold text-[#FF6B35]">
+              Giảm giá
+            </span>
+          )}
+        </div>
       </div>
 
       <p className="mt-3 line-clamp-2 text-sm font-semibold leading-snug text-[#0D47A1]">
