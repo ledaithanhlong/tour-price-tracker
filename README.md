@@ -1,36 +1,138 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tour Price Tracker
+
+A web dashboard for monitoring and comparing tour prices across multiple travel companies.
+
+The application presents collected tour data through an interactive dashboard, helping users compare pricing, destinations, tour types, and other travel-related information.
+
+## Features
+
+- Tour price comparison
+- Interactive dashboard
+- Search and filtering
+- Company-based filtering
+- Tour type filtering
+- Region filtering
+- Monthly filtering
+- Pagination
+- Tour detail cards
+- Price statistics
+- Data visualization
+- Multiple travel company sources
+
+## Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Recharts
+
+## Dashboard
+
+The dashboard provides several views for analyzing collected tour data, including:
+
+- Number of tours by company
+- Tour distribution by region
+- Average price by month
+- Departure location statistics
+- Tour-level information and pricing
+
+## Data Flow
+
+```text
+Travel Data
+    │
+    ▼
+Scraping / Data Collection
+    │
+    ▼
+Tour Data API
+    │
+    ▼
+Next.js Dashboard
+    │
+    ├── Search
+    ├── Filters
+    ├── Pagination
+    └── Charts
+```
+
+## Tour Information
+
+Each tour can contain information such as:
+
+- Tour code
+- Tour name
+- Travel company
+- Tour type
+- Destination country
+- Region
+- Vehicle
+- Duration
+- Departure location
+- Departure date
+- Available seats
+- Sale price
+- Final price
+- Discount
+- Promotion
+- Data source
+- Scraping timestamp
+
+## Project Structure
+
+```text
+tour-price-tracker/
+├── app/
+├── components/
+├── public/
+├── package.json
+├── tsconfig.json
+└── README.md
+```
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Build
 
-## Learn More
+Create a production build:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run the production server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm start
+```
 
-## Deploy on Vercel
+## Data Integration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The dashboard is designed to consume tour data from the travel scraping pipeline through an API endpoint.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The application supports dashboard snapshots and a data flow structure for working with updated tour data.
+
+## Purpose
+
+Tour Price Tracker was developed to visualize and compare travel tour pricing from multiple travel companies in a single dashboard.
+
+The project focuses on data visualization, filtering, frontend architecture, and integration with a tour data collection pipeline.
